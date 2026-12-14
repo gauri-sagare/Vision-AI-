@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeVision | Analysis Conclusion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .conclusion-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .huge-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .huge-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .huge-badge>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .huge-badge i {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .huge-badge h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .huge-badge p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: white;
+        }
+
+        .safe-theme {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.4) 100%);
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 20px 50px rgba(16, 185, 129, 0.15);
+        }
+
+        .safe-theme i,
+        .safe-theme h1 {
+            color: #34d399;
+            text-shadow: 0 0 20px rgba(52, 211, 153, 0.5);
+        }
+
+        .unsafe-theme {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.4) 100%);
+            border-color: rgba(239, 68, 68, 0.5);
+            box-shadow: 0 20px 50px rgba(239, 68, 68, 0.15);
+        }
+
+        .unsafe-theme i,
+        .unsafe-theme h1 {
+            color: #f87171;
+            text-shadow: 0 0 20px rgba(248, 113, 113, 0.5);
+        }
+
+        .report-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .data-point {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .data-point span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .data-point strong {
+            font-size: 1.8rem;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-main);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <nav class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="nav-logo-link">
+            <h2 class="nav-logo"><i class="fas fa-shield-alt"></i> SafeVision</h2>
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+        </div>
+        <div class="nav-profile" onclick="window.location.href='{{ url_for('profile') }}'">
+            <img src="https://ui-avatars.com/api/?name=User+Profile&background=8a2be2&color=fff" alt="Profile">
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="conclusion-wrapper">
+
+            <a href="{{ url_for('dashboard') }}"
+                style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; transition: color 0.3s; font-weight: 500;">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+
+            {% if result.is_safe %}
+            <div class="huge-badge safe-theme">
+                <i class="fas fa-shield-check"></i>
+                <h1>Safe Activity</h1>
+                <p>No anomalous or threatening behaviors detected in this snippet.</p>
+            </div>
+            {% else %}
+            <div class="huge-badge unsafe-theme">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h1>Unsafe Activity</h1>
+                <p>High-risk behaviors identified. Please review footage immediately.</p>
+            </div>
+            {% endif %}
+
+            <div class="report-section">
+                <h2 style="margin-bottom: 2rem; display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-file-alt text-gradient"></i> Detailed AI Report
+                </h2>
+
+                {% if result.video_url %}
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-video text-muted"></i> Annotated Inference
+                        Playback</h3>
+                    <div
+                        style="width: 100%; max-width: 600px; margin: 0 auto; aspect-ratio: 16/9; background: rgba(0,0,0,0.6); border-radius: 16px; border: 1px solid var(--glass-border); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <video style="width: 100%; height: 100%; object-fit: contain;" autoplay loop muted controls>
+                            <source src="{{ url_for('static', filename=result.video_url) }}" type="video/webm">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="report-grid">
+                    <div class="data-point">
+                        <span>Detected Classification</span>
+                        <strong style="color: var(--primary);">{{ result.activity }}</strong>
+                    </div>
+
+                    <div class="data-point">
+                        <span>Model Accuracy / Confidence</span>
+                        <strong>{{ result.accuracy }}%</strong>
+                    </div>
+
+                    <div class="data-point">
+                        <span>Total Frames Analyzed</span>
+                        <strong>{{ result.total_frames_analyzed }}</strong>
+                    </div>
+
+                    <div class="data-point">
+                        <span>Analysis Processing Time</span>
+                        <strong>{{ result.analysis_time_seconds }}s</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="window.location.href='{{ url_for('dashboard') }}'" class="btn btn-primary"
+                    style="flex: 1;">
+                    <i class="fas fa-upload"></i> Analyze Another Video
+                </button>
+                <button onclick="window.print()" class="btn"
+                    style="flex: 1; background: rgba(255,255,255,0.1); color: white;">
+                    <i class="fas fa-print"></i> Export / Print Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update local storage stats on page load based on active user context
+        document.addEventListener('DOMContentLoaded', () => {
+            const isSafe = {{ result.is_safe | lower
+        }};
+        const userEmail = "{{ session.get('user', {}).get('email', 'anonymous') }}";
+        const storageKey = `activityStats_${userEmail}`;
+
+        let stats = JSON.parse(localStorage.getItem(storageKey)) || { total: 0, safe: 0, unsafe: 0 };
+        stats.total += 1;
+        if (isSafe) stats.safe += 1;
+        else stats.unsafe += 1;
+
+        localStorage.setItem(storageKey, JSON.stringify(stats));
+        });
+    </script>
+
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3><i class="fas fa-shield-alt"></i> SafeVision</h3>
+                <p>Advanced Park Activity Analysis</p>
+            </div>
+            <div class="footer-socials">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SafeVision. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

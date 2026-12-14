@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeVision | About</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .about-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tech-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .tech-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), #8a2be2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tech-card h3 {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <nav class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="nav-logo-link">
+            <h2 class="nav-logo"><i class="fas fa-shield-alt"></i> SafeVision</h2>
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('about') }}" class="active">About</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+        </div>
+        <div class="nav-profile" onclick="window.location.href='{{ url_for('profile') }}'">
+            <img src="https://ui-avatars.com/api/?name=User+Profile&background=8a2be2&color=fff" alt="Profile">
+        </div>
+    </nav>
+
+    <div class="container">
+        <header style="margin-bottom: 2rem; text-align: center;">
+            <h1 class="text-gradient">About SafeVision</h1>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Learn how our advanced AI platform detects
+                and classifies activities to ensure safety and security.</p>
+        </header>
+
+        <div class="glass-panel" style="max-width: 1000px; margin: 0 auto; padding: 3rem;">
+            <div class="about-section">
+                <h2><i class="fas fa-cogs text-gradient"></i> How It Works</h2>
+                <p style="line-height: 1.8; margin-top: 1rem; font-size: 1.05rem;">
+                    SafeVision utilizes cutting-edge pose estimation technology to extract human skeletal landmarks from
+                    video footage.
+                    By computing joint angles—such as elbows, knees, and shoulders—our system monitors bodily movements
+                    in real-time.
+                    These angular features are then fed into a pre-trained machine learning model that classifies the
+                    activity being performed.
+                </p>
+                <p style="line-height: 1.8; margin-top: 1rem; font-size: 1.05rem;">
+                    The system is capable of distinguishing between various safe activities (e.g., walking, jogging,
+                    cycling, yoga) and identifying potentially anomalous or unsafe behaviors. It provides a detailed
+                    analytic breakdown, including the most common activity detected, the model's confidence accuracy,
+                    and the total frames processed, instantly aggregating a comprehensive conclusion report.
+                </p>
+            </div>
+
+            <div class="about-section">
+                <h2><i class="fas fa-laptop-code text-gradient"></i> Technologies Used</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <i class="fab fa-python"></i>
+                        <h3>Python</h3>
+                        <p class="text-muted">Core Backend Logic & AI Scripts</p>
+                    </div>
+                    <div class="tech-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>MediaPipe</h3>
+                        <p class="text-muted">Advanced Pose Estimation</p>
+                    </div>
+                    <div class="tech-card">
+                        <i class="fas fa-server"></i>
+                        <h3>Flask</h3>
+                        <p class="text-muted">Robust Web Framework</p>
+                    </div>
+                    <div class="tech-card">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Scikit-Learn</h3>
+                        <p class="text-muted">Machine Learning Classification</p>
+                    </div>
+                    <div class="tech-card">
+                        <i class="fab fa-html5"></i>
+                        <h3>HTML5 & CSS3</h3>
+                        <p class="text-muted">Responsive UI Layout</p>
+                    </div>
+                    <div class="tech-card">
+                        <i class="fab fa-js"></i>
+                        <h3>JavaScript</h3>
+                        <p class="text-muted">Interactive Frontend Dynamics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3><i class="fas fa-shield-alt"></i> SafeVision</h3>
+                <p>Advanced Park Activity Analysis</p>
+            </div>
+            <div class="footer-socials">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SafeVision. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

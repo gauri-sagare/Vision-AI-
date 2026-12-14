@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeVision | Activity Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <nav class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="nav-logo-link">
+            <h2 class="nav-logo"><i class="fas fa-shield-alt"></i> SafeVision</h2>
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}" class="active">Dashboard</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+        </div>
+        <div class="nav-profile" onclick="window.location.href='{{ url_for('profile') }}'">
+            <img src="https://ui-avatars.com/api/?name={{ session.user.name | replace(' ', '+') if session.get('user') else 'User+Profile' }}&background=8a2be2&color=fff"
+                alt="Profile">
+        </div>
+    </nav>
+
+    <div class="container">
+        <header style="margin-bottom: 2rem; text-align: center;">
+            <h1 class="text-gradient">Park Activity Analysis Program</h1>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Upload a video to instantly detect
+                potentially safe or unsafe behaviors powered by advanced AI.</p>
+        </header>
+
+        <div class="glass-panel"
+            style="max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+
+            <div id="uploadContainer" style="width: 100%; max-width: 600px;">
+                <h2><i class="fas fa-cloud-upload-alt text-gradient"></i> Input Video</h2>
+                <p style="margin-bottom: 2rem;">Drag and drop a video file or click to browse</p>
+
+                <div class="upload-area" id="uploadArea" style="margin-top: 0; min-height: 250px;">
+                    <i class="fas fa-file-video upload-icon"></i>
+                    <h3>Select Video File</h3>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem;">MP4, AVI, MOV (Max 50MB)</p>
+                    <input type="file" id="fileInput" class="custom-file-input" accept="video/*">
+                </div>
+            </div>
+
+            <div id="processingContainer" style="width: 100%; display: none;">
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; text-align: left;">
+
+                    <!-- Video Preview Area -->
+                    <div style="width: 100%;">
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-video text-gradient"></i> Selected Footage
+                        </h3>
+                        <div
+                            style="width: 100%; aspect-ratio: 16/9; background: rgba(0,0,0,0.6); border-radius: 16px; border: 1px solid var(--glass-border); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                            <video id="previewVideo" style="width: 100%; height: 100%; object-fit: contain;" autoplay
+                                loop muted controls></video>
+                        </div>
+                    </div>
+
+                    <!-- Processing Status Area -->
+                    <div
+                        style="display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 2rem 0;">
+                        <i class="fas fa-microchip text-gradient" style="font-size: 3.5rem; margin-bottom: 1.5rem;"></i>
+                        <h2 id="progressText" style="margin-bottom: 0.5rem;">Running AI Inference...</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">Extracting joint angles and analyzing
+                            activity classification in the background.</p>
+
+                        <div class="progress-bar"
+                            style="height: 12px; border-radius: 6px; width: 100%; margin-bottom: 1.5rem; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1);">
+                            <div class="progress-fill"
+                                style="width: 100%; animation: indeterminate 2s infinite linear; background: linear-gradient(90deg, var(--primary) 0%, #00e676 50%, var(--primary) 100%); background-size: 200% 100%; height: 100%; border-radius: 6px;">
+                            </div>
+                        </div>
+
+                        <div
+                            style="display: flex; gap: 1rem; align-items: center; background: rgba(99, 102, 241, 0.1); padding: 1rem; border-radius: 12px; border: 1px solid rgba(99, 102, 241, 0.2);">
+                            <i class="fas fa-info-circle" style="color: var(--primary); font-size: 1.5rem;"></i>
+                            <span style="font-size: 0.95rem;">You will be automatically redirected to the Conclusion
+                                Report once analysis completes.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Add keyframes for indeterminate loading animation -->
+    <style>
+        @keyframes indeterminate {
+            0% {
+                background-position: 100% 0;
+            }
+
+            100% {
+                background-position: -100% 0;
+            }
+        }
+    </style>
+
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3><i class="fas fa-shield-alt"></i> SafeVision</h3>
+                <p>Advanced Park Activity Analysis</p>
+            </div>
+            <div class="footer-socials">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SafeVision. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
